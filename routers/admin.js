@@ -1,4 +1,4 @@
-const { gethome, getShop, additem, changeStatus } = require('../controllers/admin')
+const { gethome, getShop, additem, changeStatus, deleteitem } = require('../controllers/admin')
 
 const router = require('express').Router()
 
@@ -17,5 +17,9 @@ router
 router
     .route('/changeStatus/:id')
     .post(changeStatus)
+
+router
+    .route('/deleteitem/:id')
+    .post(deleteitem)
 
 module.exports = router

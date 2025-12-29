@@ -50,3 +50,19 @@ exports.changeStatus = async (req, res) => {
     }
 }
 
+exports.deleteitem = async (req, res) => {
+    try {
+        const id = req.params.id
+        console.log(status)
+        const selecteditem = await Item.find({id:id})
+       
+        // await selecteditem.updateOne({
+        //     available:(status?false:true)
+        // })
+        const items = await Item.find()
+        return res.render('shop', { items,msg:"" })
+    } catch (error) {
+        console.log(error)
+    }
+}
+

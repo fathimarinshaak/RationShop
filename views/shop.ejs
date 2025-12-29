@@ -42,6 +42,7 @@
                     <td><%=i.name%></td>
                     <td><%=i.price%></td>
                     <td><form action="/admin/changeStatus/<%=i.id%>" method="post"><button id="btn" type="submit" value="<%=i.available%>" name="status" class="btn btn-success" ><%=(i.available?"available":"not available")%></button></form></td>
+                    <td><form action="/admin/deleteitem/<%=i.id%>" method="post"><button id="btn" type="submit"  class="btn btn-danger" >delete</button></form></td>
                 </tr>
             <% }) %>
         </table>
