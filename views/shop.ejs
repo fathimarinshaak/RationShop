@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rationshop</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+         *{
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+</head>
+<body >
+    <%-include('navbar')%>
+
+    <div class="p-3">
+        <form action="/admin/additem" method="post" class="d-flex flex-column justify-content-center align-items-center gap-2 mb-4">
+            <h3>ADD ITEM</h3>
+            <div>
+                <input type="text" placeholder="enter item name" name="item">
+                <input type="number" placeholder="enter item price" name="price">
+            </div>
+            <input type="submit" value="ADD" class="btn btn-danger">
+            <p class="text-center text-danger"><%=msg%></p>
+        </form>
+
+        <table class="table table-bordered ">
+            <tr>
+                <th>item</th>
+                <th>price</th>
+                <th>availablity</th>
+                <th>action</th>
+            </tr>
+            <% items.forEach((i)=>{ %>
+                <tr>
+                    <td><%=i.name%></td>
+                    <td><%=i.price%></td>
+                    <td><form action="/admin/changeStatus/<%=i.id%>" method="post"><button id="btn" type="submit" value="<%=i.available%>" name="status" class="btn btn-success" ><%=(i.available?"available":"not available")%></button></form></td>
+                </tr>
+            <% }) %>
+        </table>
+    </div>
+
+    <script>
+        // function changeStatus() {
+        //     alert('do you want to update?')
+
+        // }
+    </script>
+   
+</body>
+</html>
