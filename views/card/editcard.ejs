@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Edit Ration Card</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <%-include('../navbar')%>
+    <div class="container mt-4">
+
+      <h3>Edit Ration Card</h3>
+      <% if (card) { %>
+        <form action="/cards/edit/<%= card.cardNumber %>" method="POST">
+
+          <!-- Card Info -->
+          <div class="mb-3">
+            <label>Card Number</label>
+            <input type="text" name="cardNumber" class="form-control" value="<%= card.cardNumber %>" disabled>
+          </div>
+
+          <div class="mb-3">
+            <label>Family Head Name</label>
+            <input type="text" name="familyhead" value="<%= card.familyhead %>" class="form-control">
+          </div>
+
+          <div class="mb-3">
+            <label>Card Type</label>
+            <select name="cardType" class="form-select">
+              <option <%=card.cardType==='APL' ?'selected':'' %>>APL</option>
+              <option <%=card.cardType==='BPL' ?'selected':'' %>>BPL</option>
+              <option <%=card.cardType==='AAY' ?'selected':'' %>>AAY</option>
+            </select>
+          </div>
+
+          <hr>
+
+          <!-- House -->
+          <h5>House Details</h5>
+          <div class="mb-3">
+            <label>Income</label>
+            <input type="number" name="income" value="<%= card.house.income %>" class="form-control">
+          </div>
+
+          <hr>
+
+          <!-- Members -->
+          <h5>Family Members</h5>
+
+          <div id="membersContainer">
+
+            <% card.house.members.forEach((m, i)=> { %>
+              <div class="row member-row mb-2 border p-2 rounded">
+
+                <div class="col-md-2">
+                  <input name="members[<%= i %>][name]" value="<%= m.name %>" class="form-control" placeholder="Name">
+                </div>
+
+                <div class="col-md-1">
+                  <input name="members[<%= i %>][age]" value="<%= m.age %>" class="form-control" placeholder="Age">
+                </div>
+
+                <div class="col-md-2">
+                  <select name="members[<%= i %>][gender]" class="form-select">
+                    <option <%=m.gender==='Male' ?'selected':'' %>>Male</option>
+                    <option <%=m.gender==='Female' ?'selected':'' %>>Female</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2">
+                  <input name="members[<%= i %>][aadhaar]" value="<%= m.aadhaar %>" class="form-control">
+                </div>
+
+                <div class="col-md-2">
+                  <select name="members[<%= i %>][relation]" class="form-select">
+                    <option <%=m.relation==='Head' ?'selected':'' %>>Head</option>
+                    <option <%=m.relation==='Wife' ?'selected':'' %>>Wife</option>
+                    <option <%=m.relation==='Son' ?'selected':'' %>>Son</option>
+                    <option <%=m.relation==='Daughter' ?'selected':'' %>>Daughter</option>
+                    <option <%=m.relation==='Father' ?'selected':'' %>>Father</option>
+                    <option <%=m.relation==='Mother' ?'selected':'' %>>Mother</option>
+                  </select>
+                </div>
+
+                <div class="col-md-2">
+                  <select name="members[<%= i %>][status]" class="form-select">
+                    <option <%=m.status==='Student' ?'selected':'' %>>Student</option>
+                    <option <%=m.status==='Working' ?'selected':'' %>>Working</option>
+                    <option <%=m.status==='Unemployed' ?'selected':'' %>>Unemployed</option>
+                    <option <%=m.status==='Retired' ?'selected':'' %>>Retired</option>
+                  </select>
+                </div>
+
+                <!-- <div class="col-md-1">
+                  <button type="button" class="btn btn-danger btn-sm" onclick="removeMember(this)">✖</button>
+                </div> -->
+
+                <input type="hidden" name="members[<%= i %>][isHead]" value="<%= m.isHead %>">
+
+              </div>
+              <% }) %>
+
+          </div>
+
+          <button type="button" class="btn btn-secondary mt-2" onclick="addMember()">➕ Add Member</button>
+
+          <br><br>
+          <button class="btn btn-primary">Update</button>
+          <a href="/cards" class="btn btn-secondary">Cancel</a>
+
+        </form>
+        <% } %>
+    </div>
+
+    <script>
+      let index = <%= card.house.members.length %>;
+
+      function addMember() {
+        const container = document.getElementById("membersContainer");
+
+        container.insertAdjacentHTML("beforeend", `
+    <div class="row member-row mb-2 border p-2 rounded">
+      <div class="col-md-2"><input name="members[${index}][name]" class="form-control"></div>
+      <div class="col-md-1"><input name="members[${index}][age]" class="form-control"></div>
+      <div class="col-md-2">
+        <select name="members[${index}][gender]" class="form-select">
+          <option>Male</option><option>Female</option>
+        </select>
+      </div>
+      <div class="col-md-2"><input name="members[${index}][aadhaar]" class="form-control"></div>
+      <div class="col-md-2">
+        <select name="members[${index}][relation]" class="form-select">
+          <option>Wife</option>
+          <option>Son</option>
+          <option>Daughter</option>
+          <option>Father</option>
+          <option>Mother</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="members[${index}][status]" class="form-select">
+          <option>Student</option>
+          <option>Working</option>
+          <option>Unemployed</option>
+          <option>Retired</option>
+        </select>
+      </div>
+      
+      <input type="hidden" name="members[${index}][isHead]" value="false">
+    </div>
+  `);
+
+        index++;
+      }
+
+      // function removeMember(btn) {
+      //   btn.closest('.member-row').remove();
+      // }
+    </script>
+
+</body>
+
+</html>

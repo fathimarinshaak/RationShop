@@ -1,16 +1,15 @@
-const { default: mongoose } = require("mongoose");
+const mongoose = require("mongoose");
 
-const rationshopSchema = new mongoose.Schema({
-    id:{
-        type:String
+const rationShopSchema = new mongoose.Schema({
+    shopId: {
+        type: String,
+        unique: true,
+        required: true
     },
-    location:{
-        type:String
-    },
-    items:{
-        type:Array
-    }
+    shopName: String,
+    location: String,
+    shopkeeperName: String,
+    contact: String
+});
 
-})
-
-module.exports = mongoose.model('rationShop',rationshopSchema)
+module.exports = mongoose.model("RationShop", rationShopSchema);

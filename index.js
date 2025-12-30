@@ -9,8 +9,12 @@ app.use(express.urlencoded({extended:true}))
 app.use(express.json())
 
 const admin = require('./routers/admin')
+const product = require('./routers/products')
+const card = require('./routers/cards')
 
 app.use('/admin',admin)
+app.use('/product',product)
+app.use('/cards',card)
 
 app.use((req,res,next)=>{
     return res.send('page not found')

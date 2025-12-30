@@ -14,4 +14,4 @@ const adminSchema = new mongoose.Schema({
     }
 })
 
-module.exports = mongoose.model('rationShop',rationshopSchema)
+module.exports = mongoose.model('Admin',adminSchema)

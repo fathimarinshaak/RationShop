@@ -20,7 +20,7 @@
     <%-include('navbar')%>
 
     <div class="p-3">
-        <form action="/admin/additem" method="post" class="d-flex flex-column justify-content-center align-items-center gap-2 mb-4">
+        <form action="/product/add" method="post" class="d-flex flex-column justify-content-center align-items-center gap-2 mb-4">
             <h3>ADD ITEM</h3>
             <div>
                 <input type="text" placeholder="enter item name" name="item">
@@ -41,8 +41,8 @@
                 <tr>
                     <td><%=i.name%></td>
                     <td><%=i.price%></td>
-                    <td><form action="/admin/changeStatus/<%=i.id%>" method="post"><button id="btn" type="submit" value="<%=i.available%>" name="status" class="btn btn-success" ><%=(i.available?"available":"not available")%></button></form></td>
-                    <td><form action="/admin/deleteitem/<%=i.id%>" method="post"><button id="btn" type="submit"  class="btn btn-danger" >delete</button></form></td>
+                    <td><form action="/product/changeStatus/<%=i.id%>" method="post"><button id="btn" type="submit" value="<%=i.available%>" name="status" class="btn <%=i.available?'btn-success':'btn-danger'%>" ><%=(i.available?"available":"not available")%></button></form></td>
+                    <td><form action="/product/delete/<%=i.id%>" method="post"><button id="btn" type="submit"  class="btn btn-danger" onclick="return confirm('Delete this card?')">delete</button></form></td>
                 </tr>
             <% }) %>
         </table>

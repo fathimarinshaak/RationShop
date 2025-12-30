@@ -1,68 +1,43 @@
-const Item = require('../models/items')
+const Item = require('../models/Product')
+const RationShop = require('../models/rationshop')
 
-exports.gethome = (req, res) => {
-    return res.render('home')
-}
-
-exports.getShop = async (req, res) => {
+exports.gethome = async (req, res) => {
     try {
-        const items = await Item.find()
-        return res.render('shop', { items,msg:"" })
+        const shop = await RationShop.findOne()
+        return res.render('home', { shop })
     } catch (error) {
         console.log(error)
     }
-
 }
 
-exports.additem = async (req, res) => {
+
+exports.editShop = async (req, res) => {
     try {
-        const { item, price } = req.body
-        const items = await Item.find()
-        if(!item || !price){
-            return res.render('shop', { items,msg:"enter an item" })
-        }
-        await Item.create({
-            id: Date.now(),
-            name: item,
-            price,
+        const {id}=req.params
+        const shop = await RationShop.findOne({shopId:id})
+        return res.render('editshop',{shop})
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+exports.posteditShop = async (req, res) => {
+    try {
+        const {id}=req.params
+        const {shopName,location,shopkeeperName,contact} = req.body
+        await RationShop.updateOne(
+            {shopId:id},
+            {$set:{
+            shopName,
+            location,
+            shopkeeperName,
+            contact
+            }
         })
-        
-        return res.render('shop', { items,msg:"" })
+        return res.redirect('/admin')
     } catch (error) {
         console.log(error)
     }
-}
 
-exports.changeStatus = async (req, res) => {
-    try {
-        const id = req.params.id
-        const {status}= req.body
-        console.log(status)
-        const selecteditem = await Item.find({id:id})
-       
-        // await selecteditem.updateOne({
-        //     available:(status?false:true)
-        // })
-        const items = await Item.find()
-        return res.render('shop', { items,msg:"" })
-    } catch (error) {
-        console.log(error)
-    }
-}
-
-exports.deleteitem = async (req, res) => {
-    try {
-        const id = req.params.id
-        console.log(status)
-        const selecteditem = await Item.find({id:id})
-       
-        // await selecteditem.updateOne({
-        //     available:(status?false:true)
-        // })
-        const items = await Item.find()
-        return res.render('shop', { items,msg:"" })
-    } catch (error) {
-        console.log(error)
-    }
 }
 
