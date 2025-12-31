@@ -42,18 +42,13 @@
                     <td><%=i.name%></td>
                     <td><%=i.price%></td>
                     <td><form action="/product/changeStatus/<%=i.id%>" method="post"><button id="btn" type="submit" value="<%=i.available%>" name="status" class="btn <%=i.available?'btn-success':'btn-danger'%>" ><%=(i.available?"available":"not available")%></button></form></td>
-                    <td><form action="/product/delete/<%=i.id%>" method="post"><button id="btn" type="submit"  class="btn btn-danger" onclick="return confirm('Delete this card?')">delete</button></form></td>
+                    <td><form action="/product/delete/<%=i.id%>" method="post"><button id="btn" type="submit"  class="btn btn-danger" onclick="return confirm('Delete this product?')">delete</button></form></td>
                 </tr>
             <% }) %>
         </table>
     </div>
 
-    <script>
-        // function changeStatus() {
-        //     alert('do you want to update?')
-
-        // }
-    </script>
+  
    
 </body>
 </html>
